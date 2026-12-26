@@ -176,8 +176,8 @@ a:focus-visible {
   margin: 0;
   font-size: clamp(4.1rem, 8.4vw, 8.6rem);
   font-weight: 620;
-  letter-spacing: -0.078em;
-  line-height: 0.82;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
 }
 
 .hero h1 em {
@@ -585,239 +585,162 @@ a:focus-visible {
   size: A4;
 }
 
+.print-header {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
 @media print {
   :root {
-    --canvas: #fff;
-    --surface: #fff;
-    --surface-raised: #fff;
+    color-scheme: light;
+    --canvas: white;
+    --surface: white;
     --paper: #111;
     --ink-muted: #333;
     --ink-faint: #444;
-    --accent: #405d00;
     --line: #bbb;
-    --line-strong: #888;
+    --line-strong: #999;
+    --accent: #405d00;
+    background: white;
     color: #111;
-    background: #fff;
+    font-size: 10pt;
   }
-
   body {
-    padding-inline: 12mm;
-    color: #111;
-    background: #fff;
-    font-size: 8.5pt;
+    background: white;
   }
-
   body::before,
   .skip-link,
-  .site-header nav,
-  .header-contact,
-  .hero-actions,
+  .site-header,
+  .hero,
   .principles,
-  .portrait-card::before,
-  .site-footer > a {
+  .about-label,
+  .about-copy h2,
+  .contact,
+  .site-footer > a,
+  #main-content .section-intro div,
+  .skill-number {
     display: none;
   }
-
   .page-shell {
-    width: 100%;
     padding-inline: 0;
   }
-
-  .site-header {
-    min-height: 8mm;
-    border-color: #bbb;
+  .print-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-bottom: 6mm;
+    border-bottom: 2pt solid;
   }
-
-  .hero {
-    grid-template-columns: 1fr 32mm;
-    min-height: 0;
-    gap: 10mm;
-    padding-block: 8mm;
+  .print-header strong {
+    font-size: 26pt;
+    grid-column: 1/-1;
   }
-
-  .hero h1 {
-    color: #111;
-    font-size: 30pt;
+  .print-header span {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 13pt;
   }
-
-  .hero h1 em,
-  .eyebrow,
-  .about-label p,
-  .contact-label,
-  .contact-email,
-  .skill-number {
-    color: #304500;
+  #main-content {
+    display: flex;
+    flex-direction: column;
   }
-
-  .hero-intro,
+  .section {
+    padding-block: 3mm;
+  }
+  .about {
+    display: block;
+  }
+  .about-paragraphs {
+    margin: 0;
+    gap: 8mm;
+  }
   .about-paragraphs p {
-    color: #333;
+    font-size: 10pt;
+    line-height: 1.45;
   }
-
-  .hero-intro {
-    margin-top: 6mm;
-    font-size: 9.5pt;
+  #experience {
+    order: 1;
   }
-
-  .portrait-card {
-    padding: 2px;
-    border-color: #aaa;
-    background: #eee;
-    transform: none;
+  #work {
+    order: 2;
+    break-before: page;
   }
-
-  .portrait-caption {
+  #toolkit {
+    order: 3;
+  }
+  #main-content .section-intro {
+    display: block;
+    margin-bottom: 5mm;
+  }
+  #main-content .section-index span {
     display: none;
   }
-
-  .section {
-    padding-block: 7mm;
-  }
-
-  .about,
-  .contact,
-  .section-intro,
-  .experience-item {
-    grid-template-columns: 36mm 1fr;
-    gap: 10mm;
-  }
-
-  .about-copy h2,
-  .contact-main h2 {
-    color: #111;
-    font-size: 19pt;
-  }
-
-  .about-paragraphs {
-    gap: 7mm;
-    margin-top: 7mm;
-  }
-
-  .about-paragraphs p {
-    font-size: 8.5pt;
-    line-height: 1.5;
-  }
-
-  .section-intro {
-    margin-bottom: 6mm;
-  }
-
-  .section-intro h2 {
-    font-size: 22pt;
-  }
-
-  .section-intro div > p {
-    margin-top: 4mm;
-    color: #333;
-    font-size: 8.5pt;
-    line-height: 1.5;
-  }
-
-  .project-grid {
-    gap: 4mm;
-  }
-
-  .project-card {
-    min-height: 0;
-    break-inside: avoid;
-    padding: 6mm;
-    border-color: #aaa;
-    color: #111;
-    background: #fff;
-  }
-
-  .project-card .project-topline {
-    min-height: 0;
-    color: #444;
-  }
-
-  .project-card .project-main {
-    gap: 6mm;
-    padding: 8mm 0 6mm;
-  }
-
-  .project-card h3 {
-    color: #111;
-    font-size: 20pt;
-  }
-
-  .project-card .description {
-    color: #333;
-    font-size: 8pt;
-    line-height: 1.45;
-  }
-
-  .project-card a {
-    color: #111;
-  }
-
-  .experience-item {
-    break-inside: avoid;
-    padding: 5mm 0;
-  }
-
-  .experience-item h3 {
-    color: #111;
-    font-size: 16pt;
-  }
-
-  .experience-item .company,
-  .experience-item .summary,
-  .experience-item li {
-    color: #222;
-  }
-
-  .experience-item .summary,
-  .experience-item li {
-    font-size: 8pt;
-    line-height: 1.45;
-  }
-
-  .experience-item ul {
-    gap: 2mm;
-    margin-top: 4mm;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-color: #aaa;
-  }
-
-  .skill-group {
-    min-height: 0;
-    break-inside: avoid;
-    padding: 5mm;
-    border-color: #aaa;
-    color: #111;
-    background: #fff;
-  }
-
-  .skill-group h3 {
-    margin: 7mm 0 4mm;
+  #main-content .section-index {
+    margin: 0;
     font-size: 11pt;
   }
-
-  .skill-group li {
-    padding: 1.5mm 2mm;
-    border-color: #bbb;
-    color: #333;
-    font-size: 7pt;
-  }
-
-  .contact {
+  #main-content .experience-item {
+    grid-template-columns: 36mm 1fr;
+    gap: 6mm;
     break-inside: avoid;
-    padding-block: 8mm;
+    padding: 4mm 0;
   }
-
-  .contact-email {
-    margin-top: 6mm;
-    padding-block: 4mm;
-    font-size: 12pt;
+  #experience h3 {
+    font-size: 16pt;
+    margin: 0 0 3mm;
   }
-
+  #experience .summary,
+  #experience li {
+    font-size: 9.5pt;
+    line-height: 1.32;
+  }
+  #experience ul {
+    gap: 1mm;
+    margin-top: 2mm;
+  }
+  .project-grid {
+    gap: 5mm;
+    grid-template-columns: 1fr 1fr;
+  }
+  #work .project-card {
+    min-height: 0;
+    padding: 5mm;
+    background: white;
+    break-inside: avoid;
+  }
+  #work .project-main {
+    gap: 4mm;
+    padding: 4mm 0;
+  }
+  #work h3 {
+    font-size: 18pt;
+  }
+  #work .description {
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .skill-group {
+    min-height: 0;
+    padding: 4mm;
+    break-inside: avoid;
+    background: white;
+  }
+  .skill-group h3 {
+    margin: 0 0 3mm;
+    font-size: 11pt;
+  }
+  .skill-group li {
+    padding: 1mm 1.5mm;
+    font-size: 8pt;
+  }
   .site-footer {
-    min-height: 10mm;
-    border-color: #bbb;
-    color: #444;
+    min-height: 12mm;
   }
 }

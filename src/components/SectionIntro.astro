@@ -6,10 +6,11 @@ interface Props {
 }
 
 const { index, title, copy } = Astro.props;
+const [number, label] = index.split(" / ");
 ---
 
 <header class="section-intro">
-  <p class="section-index" aria-hidden="true">{index}</p>
+  <p class="section-index" aria-hidden="true"><span>{number} / </span>{label}</p>
   <div>
     <h2>{title}</h2>
     <p>{copy}</p>

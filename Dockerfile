@@ -12,7 +12,7 @@ RUN npm run build
 
 FROM nginx:1.30-alpine
 
-RUN rm /usr/share/nginx/html/50x.html
+RUN apk upgrade --no-cache && rm /usr/share/nginx/html/50x.html
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /site/dist /usr/share/nginx/html
 
