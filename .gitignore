@@ -1,0 +1,12 @@
+.astro/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+dist/
+node_modules/
+public/og-card.png
+*.code-workspace
+.DS_Store

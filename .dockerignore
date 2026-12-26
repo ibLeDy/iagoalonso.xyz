@@ -1,0 +1,12 @@
+*
+!package*.json
+!astro.config.mjs
+!tsconfig.json
+!src/
+!public/
+public/og-card.png
+!scripts/
+!deploy/nginx.conf
+**/.env*
+**/*.pem
+**/*.key
